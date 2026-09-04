@@ -2,7 +2,7 @@
   "name": "cursor-style-markdown",
   "displayName": "Cursor Style Markdown",
   "description": "Cursor-style Markdown: .md files open as a rendered, directly editable document with a Preview / Markdown toggle.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "CursorStyleMarkdown",
   "private": true,
   "license": "MIT",

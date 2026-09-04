@@ -5,6 +5,8 @@ that you **edit directly** — the preview *is* the editor. A **Preview | Markdo
 pair in the editor title bar swaps the tab in place between the rendered view and
 the raw source.
 
+![Cursor Style Markdown rendering a document](https://raw.githubusercontent.com/oliver-paul/cursor-style-markdown/master/media/screenshot.png)
+
 ## Why
 
 Cursor renders Markdown in a native rich-text editor: a centred 800px column,
@@ -64,7 +66,7 @@ Not yet on the Marketplace. Build a `.vsix` and install it:
 ```bash
 npm install
 npm run package
-code --install-extension cursor-style-markdown-0.5.0.vsix --force
+code --install-extension cursor-style-markdown-0.5.1.vsix --force
 ```
 
 Then reload the window (`⌘⇧P` → **Developer: Reload Window**).
@@ -76,7 +78,7 @@ extension is installed but never scanned — it will be missing from the editor
 picker with no error in any log. Install into each profile by name:
 
 ```bash
-code --profile "Work" --install-extension cursor-style-markdown-0.5.0.vsix --force
+code --profile "Work" --install-extension cursor-style-markdown-0.5.1.vsix --force
 ```
 
 Profile names come from `userDataProfiles` in
@@ -137,6 +139,12 @@ npm run check      # typecheck + test + build
 
 Press **F5** ("Run Extension") to launch an Extension Development Host, then open
 any `.md` file.
+
+## Trademark
+
+Not affiliated with, sponsored by, or endorsed by Anysphere, the makers of
+Cursor. "Cursor" is used here only to describe the editing experience this
+extension reproduces in VS Code.
 
 ## License
 

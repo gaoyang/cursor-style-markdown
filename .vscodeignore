@@ -11,3 +11,5 @@ vitest.config.*
 **/*.map
 *.vsix
 CLAUDE.md
+media/screenshot.png
+media/icon.svg
