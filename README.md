@@ -1,4 +1,4 @@
-# MD Reader
+# Cursor Style Markdown
 
 Cursor-style Markdown for VS Code. Every `.md` file opens as a rendered document
 that you **edit directly** — the preview *is* the editor. A **Preview | Markdown**
@@ -10,7 +10,7 @@ the raw source.
 Cursor renders Markdown in a native rich-text editor: a centred 800px column,
 borderless headings, soft code surfaces, and you type straight into the rendered
 page. VS Code's built-in preview is full-width, read-only, with underlined
-headings and boxed code blocks. MD Reader brings the Cursor experience to VS Code,
+headings and boxed code blocks. Cursor Style Markdown brings the Cursor experience to VS Code,
 typography values included, while staying an ordinary extension.
 
 ## Features
@@ -64,7 +64,7 @@ Not yet on the Marketplace. Build a `.vsix` and install it:
 ```bash
 npm install
 npm run package
-code --install-extension md-reader-0.5.0.vsix --force
+code --install-extension cursor-style-markdown-0.5.0.vsix --force
 ```
 
 Then reload the window (`⌘⇧P` → **Developer: Reload Window**).
@@ -76,7 +76,7 @@ extension is installed but never scanned — it will be missing from the editor
 picker with no error in any log. Install into each profile by name:
 
 ```bash
-code --profile "Backstage" --install-extension md-reader-0.5.0.vsix --force
+code --profile "Work" --install-extension cursor-style-markdown-0.5.0.vsix --force
 ```
 
 Profile names come from `userDataProfiles` in
@@ -92,15 +92,15 @@ priority, so the two conflict and Cursor raises a "conflicting defaults" prompt.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `mdReader.brightText` | `true` | Draw document text at Cursor's `#F0F0F0` on dark themes instead of the theme's editor foreground (`#CCCCCC` in Dark Modern). Light and high-contrast themes always use the theme's own colour. |
-| `mdReader.contentWidth` | `800` | Width in pixels of the centred content column. |
-| `mdReader.hideEditorTypePicker` | `true` | Hide the editor-type dropdown in the breadcrumb bar. Sets `breadcrumbs.showEditorType` to `false` for the active profile, which affects all file types. |
-| `mdReader.hideBuiltInMarkdownEditors` | `true` | Hide VS Code's built-in Markdown Preview and Markdown Editor from the picker, via `workbench.editor.hiddenEditorTypes`. |
-| `mdReader.hideBuiltInPreviewButtons` | `true` | Hide the built-in "Open Preview to the Side" / "Open as Preview" title-bar buttons. The commands remain in the Command Palette. |
+| `cursorStyleMarkdown.brightText` | `true` | Draw document text at Cursor's `#F0F0F0` on dark themes instead of the theme's editor foreground (`#CCCCCC` in Dark Modern). Light and high-contrast themes always use the theme's own colour. |
+| `cursorStyleMarkdown.contentWidth` | `800` | Width in pixels of the centred content column. |
+| `cursorStyleMarkdown.hideEditorTypePicker` | `true` | Hide the editor-type dropdown in the breadcrumb bar. Sets `breadcrumbs.showEditorType` to `false` for the active profile, which affects all file types. |
+| `cursorStyleMarkdown.hideBuiltInMarkdownEditors` | `true` | Hide VS Code's built-in Markdown Preview and Markdown Editor from the picker, via `workbench.editor.hiddenEditorTypes`. |
+| `cursorStyleMarkdown.hideBuiltInPreviewButtons` | `true` | Hide the built-in "Open Preview to the Side" / "Open as Preview" title-bar buttons. The commands remain in the Command Palette. |
 
 The last three write to the active profile's user settings, which is what makes
 the behaviour follow you between profiles. Every write is guarded and reversible:
-turning a setting off removes exactly what MD Reader added and leaves your other
+turning a setting off removes exactly what Cursor Style Markdown added and leaves your other
 values alone.
 
 `markdown.preview.fontFamily`, `markdown.preview.fontSize` and

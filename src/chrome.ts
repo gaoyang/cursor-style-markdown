@@ -17,7 +17,7 @@ import {
  *
  * These write to the ACTIVE PROFILE's user settings, which is what makes the
  * behaviour follow the user between profiles. Every write is reversible: turning
- * the corresponding MD Reader setting off restores what VS Code had.
+ * the corresponding Cursor Style Markdown setting off restores what VS Code had.
  */
 export async function applyEditorChrome(): Promise<void> {
   await Promise.all([applyBuiltInButtonVisibility(), applyEditorTypePicker(), applyHiddenEditorTypes()]);

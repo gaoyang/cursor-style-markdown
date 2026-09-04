@@ -35,7 +35,7 @@ export async function openLink(href: string, documentUri: vscode.Uri): Promise<v
     }
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    void vscode.window.showErrorMessage(`MD Reader: could not open "${href}": ${reason}`);
+    void vscode.window.showErrorMessage(`Cursor Style Markdown: could not open "${href}": ${reason}`);
   }
 }
 
@@ -44,7 +44,7 @@ async function openLocalResource(uri: vscode.Uri): Promise<void> {
   try {
     stat = await vscode.workspace.fs.stat(uri);
   } catch {
-    void vscode.window.showWarningMessage(`MD Reader: file not found: ${uri.fsPath}`);
+    void vscode.window.showWarningMessage(`Cursor Style Markdown: file not found: ${uri.fsPath}`);
     return;
   }
   if (stat.type & vscode.FileType.Directory) {

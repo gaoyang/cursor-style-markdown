@@ -37,7 +37,7 @@ const ResolvedImage = Image.extend({
  * turning soft-break newlines into spaces here keeps the words apart.
  */
 const SoftBreakWhitespace = Extension.create({
-  name: 'mdReaderSoftBreakWhitespace',
+  name: 'cursorStyleMarkdownSoftBreakWhitespace',
   addStorage() {
     return {
       markdown: {

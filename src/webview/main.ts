@@ -24,7 +24,7 @@ const SCROLL_PERSIST_DELAY_MS = 150;
 const vscode = acquireVsCodeApi<PersistedState>();
 const root = document.getElementById('root');
 if (!root) {
-  throw new Error('MD Reader webview: #root container missing');
+  throw new Error('Cursor Style Markdown webview: #root container missing');
 }
 
 /** Front matter is held here verbatim; the editor never sees it. */

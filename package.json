@@ -1,6 +1,6 @@
 {
-  "name": "md-reader",
-  "displayName": "MD Reader",
+  "name": "cursor-style-markdown",
+  "displayName": "Cursor Style Markdown",
   "description": "Cursor-style Markdown: .md files open as a rendered, directly editable document with a Preview / Markdown toggle.",
   "version": "0.5.0",
   "publisher": "oliverpaul",
@@ -10,23 +10,29 @@
     "vscode": "^1.85.0"
   },
   "categories": [
+    "Visualization",
     "Other"
   ],
   "keywords": [
     "markdown",
+    "md",
+    "wysiwyg",
+    "rich text",
     "preview",
-    "reader"
+    "editor",
+    "cursor",
+    "live preview"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
     "onStartupFinished",
-    "onCustomEditor:mdReader.preview",
+    "onCustomEditor:cursorStyleMarkdown.preview",
     "onLanguage:markdown"
   ],
   "contributes": {
     "customEditors": [
       {
-        "viewType": "mdReader.preview",
+        "viewType": "cursorStyleMarkdown.preview",
         "displayName": "Preview",
         "selector": [
           {
@@ -44,66 +50,66 @@
     ],
     "commands": [
       {
-        "command": "mdReader.showPreview",
+        "command": "cursorStyleMarkdown.showPreview",
         "title": "Preview",
-        "category": "MD Reader"
+        "category": "Cursor Style Markdown"
       },
       {
-        "command": "mdReader.showSource",
+        "command": "cursorStyleMarkdown.showSource",
         "title": "Markdown",
-        "category": "MD Reader"
+        "category": "Cursor Style Markdown"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "mdReader.showPreview",
+          "command": "cursorStyleMarkdown.showPreview",
           "group": "navigation@1",
-          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == mdReader.preview"
+          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == cursorStyleMarkdown.preview"
         },
         {
-          "command": "mdReader.showSource",
+          "command": "cursorStyleMarkdown.showSource",
           "group": "navigation@2",
-          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == mdReader.preview"
+          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == cursorStyleMarkdown.preview"
         }
       ],
       "commandPalette": [
         {
-          "command": "mdReader.showPreview",
-          "when": "(resourceLangId == markdown && resourceScheme != untitled) || activeCustomEditorId == mdReader.preview"
+          "command": "cursorStyleMarkdown.showPreview",
+          "when": "(resourceLangId == markdown && resourceScheme != untitled) || activeCustomEditorId == cursorStyleMarkdown.preview"
         },
         {
-          "command": "mdReader.showSource",
-          "when": "activeCustomEditorId == mdReader.preview"
+          "command": "cursorStyleMarkdown.showSource",
+          "when": "activeCustomEditorId == cursorStyleMarkdown.preview"
         }
       ]
     },
     "configuration": {
-      "title": "MD Reader",
+      "title": "Cursor Style Markdown",
       "properties": {
-        "mdReader.hideBuiltInPreviewButtons": {
+        "cursorStyleMarkdown.hideBuiltInPreviewButtons": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Hide VS Code's built-in **Open Preview to the Side** / **Open as Preview** title-bar buttons on Markdown files so only the MD Reader **Preview | Markdown** toggle is shown (Cursor-style). The built-in commands stay available from the Command Palette."
+          "markdownDescription": "Hide VS Code's built-in **Open Preview to the Side** / **Open as Preview** title-bar buttons on Markdown files so only the Cursor Style Markdown **Preview | Markdown** toggle is shown (Cursor-style). The built-in commands stay available from the Command Palette."
         },
-        "mdReader.contentWidth": {
+        "cursorStyleMarkdown.contentWidth": {
           "type": "number",
           "default": 800,
           "minimum": 480,
           "maximum": 1600,
           "markdownDescription": "Width in pixels of the centred content column in the rendered editor. Cursor uses `800`."
         },
-        "mdReader.hideEditorTypePicker": {
+        "cursorStyleMarkdown.hideEditorTypePicker": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Hide the editor-type dropdown in the breadcrumb bar so only the **Preview** / **Markdown** buttons remain, as in Cursor. This sets `#breadcrumbs.showEditorType#` to `false` for the active profile, which affects every file type. Turning this off restores VS Code's default."
         },
-        "mdReader.hideBuiltInMarkdownEditors": {
+        "cursorStyleMarkdown.hideBuiltInMarkdownEditors": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Hide VS Code's built-in **Markdown Preview** and **Markdown Editor** from the editor picker by adding them to `#workbench.editor.hiddenEditorTypes#` for the active profile. Turning this off removes only the entries MD Reader added."
+          "markdownDescription": "Hide VS Code's built-in **Markdown Preview** and **Markdown Editor** from the editor picker by adding them to `#workbench.editor.hiddenEditorTypes#` for the active profile. Turning this off removes only the entries Cursor Style Markdown added."
         },
-        "mdReader.brightText": {
+        "cursorStyleMarkdown.brightText": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Draw document text at Cursor's brighter `#F0F0F0` on dark themes instead of the theme's editor foreground (`#CCCCCC` in Dark Modern). Light and high-contrast themes always use the theme's own colour."
@@ -142,5 +148,19 @@
     "jsdom": "^25.0.1",
     "typescript": "^5.7.2",
     "vitest": "^4.1.11"
-  }
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oliver-paul/cursor-style-markdown.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oliver-paul/cursor-style-markdown/issues"
+  },
+  "homepage": "https://github.com/oliver-paul/cursor-style-markdown#readme",
+  "galleryBanner": {
+    "color": "#1E1E20",
+    "theme": "dark"
+  },
+  "pricing": "Free"
 }

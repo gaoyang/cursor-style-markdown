@@ -23,14 +23,14 @@ const SAVE_AND_SWITCH = 'Save and Switch';
 export async function switchActiveEditor(target: EditorMode): Promise<void> {
   const active = describeActiveTab();
   if (!active) {
-    void vscode.window.showInformationMessage('MD Reader: open a Markdown file first.');
+    void vscode.window.showInformationMessage('Cursor Style Markdown: open a Markdown file first.');
     return;
   }
   if (active.mode === target) {
     return;
   }
   if (active.uri.scheme === 'untitled') {
-    void vscode.window.showInformationMessage('MD Reader: save the file before opening the preview.');
+    void vscode.window.showInformationMessage('Cursor Style Markdown: save the file before opening the preview.');
     return;
   }
 
@@ -77,7 +77,7 @@ async function ensureSaved(uri: vscode.Uri): Promise<boolean> {
   const autoSave = vscode.workspace.getConfiguration('files', uri).get<string>('autoSave', 'off');
   if (autoSave === 'off') {
     const choice = await vscode.window.showWarningMessage(
-      `MD Reader needs to save "${path.basename(uri.path)}" before switching views.`,
+      `Cursor Style Markdown needs to save "${path.basename(uri.path)}" before switching views.`,
       { modal: true },
       SAVE_AND_SWITCH,
     );

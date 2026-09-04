@@ -27,6 +27,6 @@ async function runSwitch(target: EditorMode): Promise<void> {
     await switchActiveEditor(target);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    void vscode.window.showErrorMessage(`MD Reader: could not switch editor: ${reason}`);
+    void vscode.window.showErrorMessage(`Cursor Style Markdown: could not switch editor: ${reason}`);
   }
 }
