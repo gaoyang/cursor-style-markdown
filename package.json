@@ -1,0 +1,146 @@
+{
+  "name": "md-reader",
+  "displayName": "MD Reader",
+  "description": "Cursor-style Markdown: .md files open as a rendered, directly editable document with a Preview / Markdown toggle.",
+  "version": "0.5.0",
+  "publisher": "oliverpaul",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "reader"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCustomEditor:mdReader.preview",
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "mdReader.preview",
+        "displayName": "Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          },
+          {
+            "filenamePattern": "*.mdown"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mdReader.showPreview",
+        "title": "Preview",
+        "category": "MD Reader"
+      },
+      {
+        "command": "mdReader.showSource",
+        "title": "Markdown",
+        "category": "MD Reader"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdReader.showPreview",
+          "group": "navigation@1",
+          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == mdReader.preview"
+        },
+        {
+          "command": "mdReader.showSource",
+          "group": "navigation@2",
+          "when": "(resourceLangId == markdown && resourceScheme != untitled && activeEditor == workbench.editors.files.textFileEditor) || activeCustomEditorId == mdReader.preview"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "mdReader.showPreview",
+          "when": "(resourceLangId == markdown && resourceScheme != untitled) || activeCustomEditorId == mdReader.preview"
+        },
+        {
+          "command": "mdReader.showSource",
+          "when": "activeCustomEditorId == mdReader.preview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MD Reader",
+      "properties": {
+        "mdReader.hideBuiltInPreviewButtons": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Hide VS Code's built-in **Open Preview to the Side** / **Open as Preview** title-bar buttons on Markdown files so only the MD Reader **Preview | Markdown** toggle is shown (Cursor-style). The built-in commands stay available from the Command Palette."
+        },
+        "mdReader.contentWidth": {
+          "type": "number",
+          "default": 800,
+          "minimum": 480,
+          "maximum": 1600,
+          "markdownDescription": "Width in pixels of the centred content column in the rendered editor. Cursor uses `800`."
+        },
+        "mdReader.hideEditorTypePicker": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Hide the editor-type dropdown in the breadcrumb bar so only the **Preview** / **Markdown** buttons remain, as in Cursor. This sets `#breadcrumbs.showEditorType#` to `false` for the active profile, which affects every file type. Turning this off restores VS Code's default."
+        },
+        "mdReader.hideBuiltInMarkdownEditors": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Hide VS Code's built-in **Markdown Preview** and **Markdown Editor** from the editor picker by adding them to `#workbench.editor.hiddenEditorTypes#` for the active profile. Turning this off removes only the entries MD Reader added."
+        },
+        "mdReader.brightText": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Draw document text at Cursor's brighter `#F0F0F0` on dark themes instead of the theme's editor foreground (`#CCCCCC` in Dark Modern). Light and high-contrast themes always use the theme's own colour."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package": "npm run check && vsce package --no-dependencies --allow-missing-repository",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.31.2",
+    "@tiptap/extension-code": "^3.31.2",
+    "@tiptap/extension-code-block-lowlight": "^3.31.2",
+    "@tiptap/extension-image": "^3.31.2",
+    "@tiptap/extension-list": "^3.31.2",
+    "@tiptap/extension-table": "^3.31.2",
+    "@tiptap/extensions": "^3.31.2",
+    "@tiptap/pm": "^3.31.2",
+    "@tiptap/starter-kit": "^3.31.2",
+    "lowlight": "^3.3.0",
+    "tiptap-markdown": "^0.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.11"
+  }
+}

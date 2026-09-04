@@ -1,0 +1,367 @@
+/*
+ * Preview styles modelled on Cursor's native Markdown Editor (Cursor 3.18):
+ * 800px centred column, 14px/1.4 system font, weight-590 headings with no
+ * underline borders, code and table surfaces at 8% of the foreground colour,
+ * 12% strokes for rules and quotes. Every colour derives from --vscode-*
+ * variables so the page follows the theme. --md-font-* are set by the
+ * extension only when the user explicitly configured markdown.preview.*.
+ */
+:root {
+  --md-content-max-width: 800px;
+  /* Cursor's workbench monospace stack; VS Code's editor font differs. */
+  --md-font-mono: 'SF Mono', Monaco, Menlo, Courier, monospace;
+  --md-weight-semibold: 590;
+}
+
+/*
+ * Colour tokens live on `body`, not `:root`, because VS Code puts the theme
+ * class (`vscode-dark` / `vscode-light` / `vscode-high-contrast`) there. Every
+ * derived token resolves against whichever --md-fg wins on this element.
+ */
+body {
+  --md-fg: var(--vscode-editor-foreground, var(--vscode-foreground, #cccccc));
+  --md-surface: color-mix(in srgb, var(--md-fg) 8%, transparent);
+  --md-stroke-soft: color-mix(in srgb, var(--md-fg) 8%, transparent);
+  --md-stroke: color-mix(in srgb, var(--md-fg) 12%, transparent);
+  --md-fg-secondary: color-mix(in srgb, var(--md-fg) 74%, transparent);
+}
+
+/*
+ * Cursor draws document text at #F0F0F0 on dark themes rather than the editor
+ * foreground (#CCCCCC in Dark Modern), which is why its pages read brighter.
+ * Light and high-contrast themes keep the theme's own colour.
+ */
+body.md-bright-text.vscode-dark {
+  --md-fg: #f0f0f0;
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(
+    --md-font-family,
+    var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, sans-serif)
+  );
+  font-size: var(--md-font-size, 14px);
+  line-height: var(--md-line-height, 1.4);
+  color: var(--md-fg);
+  background-color: var(--vscode-editor-background);
+  overflow-wrap: break-word;
+}
+
+.md-root {
+  display: block;
+  position: relative;
+}
+
+/* The editor surface. Centred column, Cursor's proportions. */
+.md-content {
+  max-width: var(--md-content-max-width);
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  outline: none;
+  min-height: 60vh;
+}
+.md-content:focus,
+.md-content:focus-visible {
+  outline: none;
+}
+
+/* Editing affordances */
+.ProseMirror-selectednode {
+  outline: 2px solid var(--vscode-focusBorder);
+  border-radius: 4px;
+}
+.ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--md-fg-secondary);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--md-fg);
+}
+body.is-readonly .md-content {
+  caret-color: transparent;
+}
+
+/* Selection formatting toolbar */
+.md-toolbar {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--vscode-widget-border, var(--md-stroke));
+  border-radius: 6px;
+  background-color: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36));
+}
+.md-toolbar-button {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vscode-editorWidget-foreground, var(--md-fg));
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.md-toolbar-button:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+}
+.md-toolbar-button.is-active {
+  background-color: var(--vscode-toolbar-activeBackground, hsla(0, 0%, 50%, 0.2));
+  color: var(--vscode-foreground);
+}
+.md-toolbar-button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+.md-toolbar-bold { font-weight: 700; }
+.md-toolbar-italic { font-style: italic; }
+.md-toolbar-strike { text-decoration: line-through; }
+
+.md-content > :first-child {
+  margin-top: 0;
+}
+
+/* Headings: semibold, tight leading, no rules underneath */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--md-weight-semibold);
+  line-height: 1.25;
+  margin: 1em 0 0.5em;
+  padding: 0;
+}
+h1 { font-size: 1.75em; margin-top: 1.5em; }
+h2 { font-size: 1.5em; margin-top: 1.25em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; }
+h5, h6 { font-size: 1em; }
+
+p {
+  margin: 0 0 0.75em;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+b, strong, th {
+  font-weight: var(--md-weight-semibold);
+}
+
+/* Links */
+a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+li {
+  margin: 2px 0;
+}
+li > p {
+  margin: 0;
+}
+li > ul,
+li > ol {
+  margin: 4px 0 0;
+}
+ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.5em;
+}
+.task-list-item-checkbox {
+  margin: 0 0.5em 0 0;
+  vertical-align: -0.1em;
+  accent-color: var(--vscode-checkbox-background, var(--vscode-textLink-foreground));
+}
+
+/* Code */
+code, kbd, pre {
+  font-family: var(--md-font-mono);
+}
+code {
+  font-size: 0.9em;
+  background-color: var(--md-surface);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+kbd {
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--md-stroke);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background-color: var(--md-surface);
+}
+pre {
+  font-size: 0.9em;
+  line-height: 1.5;
+  background-color: var(--md-surface);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+pre code {
+  display: block;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  white-space: pre;
+}
+
+/* Blockquote */
+blockquote {
+  margin: 8px 0;
+  padding: 0 0 0 12px;
+  border-left: 3px solid var(--md-stroke);
+  color: var(--md-fg-secondary);
+}
+
+/* Rules and media */
+hr {
+  border: 0;
+  border-top: 1px solid var(--md-stroke);
+  margin: 16px 0;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Tables: rounded outer frame, hairline cell separators, equal columns */
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 12px 0;
+  border: 1px solid var(--md-stroke-soft);
+  border-radius: 6px;
+  overflow-wrap: break-word;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-right: 1px solid var(--md-stroke-soft);
+  border-bottom: 1px solid var(--md-stroke-soft);
+}
+tr > :last-child {
+  border-right: 0;
+}
+tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+.md-align-center { text-align: center; }
+.md-align-right { text-align: right; }
+.md-align-left { text-align: left; }
+
+/* Table editing affordances */
+.md-content .tableWrapper {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.md-content .tableWrapper > table {
+  margin: 0;
+}
+.md-content .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--vscode-editor-selectionBackground);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.md-content th,
+.md-content td {
+  position: relative;
+}
+.md-content .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--vscode-focusBorder);
+  pointer-events: none;
+}
+.md-content.resize-cursor {
+  cursor: col-resize;
+}
+
+/* Misc */
+details summary {
+  cursor: pointer;
+  font-weight: var(--md-weight-semibold);
+}
+mark {
+  background-color: var(--vscode-editor-findMatchHighlightBackground, #ffe28a);
+  color: inherit;
+}
+sup, sub {
+  line-height: 0;
+}
+.md-empty {
+  color: var(--md-fg-secondary);
+  font-style: italic;
+}
+
+/*
+ * highlight.js token colours mapped onto theme colours every VS Code theme
+ * defines, so code blocks stay readable in light, dark and HC themes.
+ */
+.hljs-comment, .hljs-quote, .hljs-meta {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-template-tag, .hljs-name {
+  color: var(--vscode-debugTokenExpression-name, var(--vscode-symbolIcon-keywordForeground));
+}
+.hljs-string, .hljs-template-variable, .hljs-regexp, .hljs-addition {
+  color: var(--vscode-debugTokenExpression-string);
+}
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet {
+  color: var(--vscode-debugTokenExpression-number);
+}
+.hljs-built_in, .hljs-type, .hljs-class .hljs-title, .hljs-title.class_, .hljs-selector-class, .hljs-selector-id {
+  color: var(--vscode-debugTokenExpression-boolean, var(--vscode-symbolIcon-classForeground));
+}
+.hljs-title, .hljs-title.function_, .hljs-section {
+  color: var(--vscode-symbolIcon-functionForeground);
+}
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property, .hljs-params {
+  color: var(--vscode-symbolIcon-variableForeground, inherit);
+}
+.hljs-deletion {
+  color: var(--vscode-debugTokenExpression-error, var(--vscode-errorForeground));
+}
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: var(--md-weight-semibold); }

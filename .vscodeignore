@@ -1,0 +1,13 @@
+.vscode/**
+.claude/**
+src/**
+test/**
+node_modules/**
+coverage/**
+esbuild.mjs
+tsconfig.json
+vitest.config.*
+.gitignore
+**/*.map
+*.vsix
+CLAUDE.md
