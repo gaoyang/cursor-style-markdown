@@ -89,7 +89,23 @@ const InlineHtml = Mark.create({
  * diagrams in random token colours.
  */
 function createHighlighter(): ReturnType<typeof createLowlight> {
-  const lowlight = createLowlight(common);
+  const lowlight = createLowlight({
+    ...common,
+    bash(hljs) {
+      const bash = common.bash(hljs);
+      // Preserve Bash keywords/builtins inside the command decoration.
+      bash.contains.push(
+        {
+          scope: 'shell-command',
+          match: /^[ \t]*[\w./-]+(?=[ \t]|$)/,
+          keywords: bash.keywords,
+          relevance: 0,
+        },
+        { scope: 'shell-option', match: /(?<!\S)(?:--?[a-zA-Z][\w-]*|--(?=\s|$))/, relevance: 0 },
+      );
+      return bash;
+    },
+  });
   const passthrough = (value: string) => ({ type: 'root', children: [{ type: 'text', value }] });
   return Object.assign(Object.create(lowlight), { highlightAuto: passthrough });
 }
