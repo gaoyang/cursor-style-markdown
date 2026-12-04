@@ -12,6 +12,7 @@ import Image from '@tiptap/extension-image';
 import { TableKit } from '@tiptap/extension-table';
 import { Placeholder } from '@tiptap/extensions';
 import { Markdown } from 'tiptap-markdown';
+import bashLanguage from 'highlight.js/lib/languages/bash';
 import { common, createLowlight } from 'lowlight';
 import { resolveResourceUrl } from './resources';
 
@@ -92,7 +93,7 @@ function createHighlighter(): ReturnType<typeof createLowlight> {
   const lowlight = createLowlight({
     ...common,
     bash(hljs) {
-      const bash = common.bash(hljs);
+      const bash = bashLanguage(hljs);
       // Preserve Bash keywords/builtins inside the command decoration.
       bash.contains.push(
         {
